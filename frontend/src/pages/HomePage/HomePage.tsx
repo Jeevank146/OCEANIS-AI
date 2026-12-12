@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useLocationContext, type LocationInfo } from '../../context/LocationContext';
 import { searchLocations, type LocationCandidate } from '../../services/api';
-import './HomePage.css';
+import './Homepage.css';
 
 // 10 High-Quality Maritime Background Images (Flagship Indian Coastline is Slide 0)
 import heroFlagshipImg from '../../assets/images/oceanis_flagship_coastline.jpg';
