@@ -625,8 +625,10 @@ def test_p0a_cors_settings_environment_driven(monkeypatch):
     monkeypatch.delenv("FRONTEND_ORIGIN", raising=False)
     monkeypatch.delenv("ALLOWED_ORIGINS", raising=False)
     prod_empty = main_mod.resolve_cors_settings()
-    assert prod_empty["allow_origins"] == []
+    assert prod_empty["allow_origins"] == ["https://oceanis-ai.onrender.com"]
     assert prod_empty["allow_credentials"] is True
+    assert {"GET", "POST", "OPTIONS"}.issubset(prod_empty["allow_methods"])
+    assert {"Content-Type", "Authorization"}.issubset(prod_empty["allow_headers"])
 
     monkeypatch.setenv("ALLOWED_ORIGINS", "*")
     prod_wildcard = main_mod.resolve_cors_settings()
@@ -640,6 +642,30 @@ def test_p0a_cors_settings_environment_driven(monkeypatch):
     assert "http://localhost:5173" in dev_settings["allow_origins"]
     assert "https://oceanis.example.com" in dev_settings["allow_origins"]
     assert dev_settings["allow_credentials"] is True
+
+
+def test_p0a_production_cors_preflight():
+    from fastapi.testclient import TestClient
+    import main as main_mod
+
+    response = TestClient(main_mod.app).options(
+        "/api/v1/location/reverse-geocode",
+        headers={
+            "Origin": "https://oceanis-ai.onrender.com",
+            "Access-Control-Request-Method": "POST",
+            "Access-Control-Request-Headers": "authorization,content-type",
+        },
+    )
+
+    assert response.status_code == 200
+    assert response.headers["access-control-allow-origin"] == "https://oceanis-ai.onrender.com"
+    assert response.headers["access-control-allow-credentials"] == "true"
+    assert {"GET", "POST", "OPTIONS"}.issubset(
+        set(response.headers["access-control-allow-methods"].split(", "))
+    )
+    assert {"authorization", "content-type"}.issubset(
+        set(response.headers["access-control-allow-headers"].lower().split(", "))
+    )
 
 
 def test_p0a_health_and_system_status_error_redaction(monkeypatch):

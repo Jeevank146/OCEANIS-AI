@@ -38,6 +38,7 @@ DEV_CORS_ORIGINS = [
     "http://localhost:8080",
     "http://127.0.0.1:8080",
 ]
+PRODUCTION_FRONTEND_ORIGIN = "https://oceanis-ai.onrender.com"
 
 ALLOWED_CORS_METHODS = ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"]
 ALLOWED_CORS_HEADERS = [
@@ -52,7 +53,9 @@ ALLOWED_CORS_HEADERS = [
 def resolve_cors_settings() -> dict:
     """Resolve environment-driven CORS settings without combining '*' and credentials."""
     environment = os.getenv("ENVIRONMENT", "development").strip().lower()
-    origins: list[str] = [] if environment == "production" else list(DEV_CORS_ORIGINS)
+    origins = [PRODUCTION_FRONTEND_ORIGIN]
+    if environment != "production":
+        origins = list(DEV_CORS_ORIGINS) + origins
 
     configured = os.getenv("FRONTEND_ORIGIN") or os.getenv("ALLOWED_ORIGINS") or ""
     for raw_origin in configured.split(","):
