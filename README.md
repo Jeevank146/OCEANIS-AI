@@ -13,7 +13,7 @@ The platform is designed to support fishermen, maritime operators, rescue and sa
 ## 🏆 Mindsprint Hackathon 2026
 
 - **Problem:** ORCA — Marine EcOsystem Reasoning with Collaborative Agents
-- **Theme:**AI & Automation
+- **Theme:** AI & Automation
 - **Project:** OCEANIS — Ocean Intelligence & Decision System
 
 ---
