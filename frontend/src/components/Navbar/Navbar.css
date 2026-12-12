@@ -1,0 +1,773 @@
+/* ===================================================================
+   OCEANIS TOP INSTITUTIONAL NAVIGATION HEADER (DARK INTEGRATED THEME)
+   Guarantees 100% viewport fit at normal zoom (100%) across all desktop 
+   resolutions (1280px, 1366px, 1440px, 1536px, 1600px, 1920px).
+   One clean horizontal row, fixed 70px height, Ask OCEANIS fully visible.
+   =================================================================== */
+
+.navbar-header-light {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: rgba(6, 24, 39, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(8, 127, 181, 0.25);
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+  height: var(--navbar-height, 70px);
+}
+
+.navbar-header-light.scrolled {
+  background: rgba(6, 24, 39, 0.98);
+  border-bottom-color: rgba(22, 184, 216, 0.35);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
+}
+
+.navbar-container {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  padding: 0 20px;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+  gap: 8px;
+}
+
+/* 1. Left Group (Brand & Sidebar Toggle) */
+.navbar-left-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.btn-sidebar-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: rgba(8, 42, 67, 0.6);
+  border: 1px solid rgba(8, 127, 181, 0.3);
+  color: #A9BBC9;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+@media (max-width: 1199px) {
+  .btn-sidebar-toggle {
+    display: flex;
+  }
+}
+
+.btn-sidebar-toggle:hover {
+  background: rgba(22, 184, 216, 0.15);
+  color: #16B8D8;
+  border-color: #16B8D8;
+}
+
+.btn-sidebar-toggle svg {
+  width: 17px;
+  height: 17px;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.brand-icon-wrapper {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.brand-icon {
+  width: 28px;
+  height: 28px;
+  filter: drop-shadow(0 0 6px rgba(22, 184, 216, 0.4));
+}
+
+.brand-beacon-dot {
+  position: absolute;
+  top: 0px;
+  right: 0px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #16B8D8;
+  box-shadow: 0 0 6px #16B8D8;
+}
+
+.brand-text-block {
+  display: flex;
+  flex-direction: column;
+  white-space: nowrap;
+}
+
+.brand-name {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #F4F7FA;
+  line-height: 1.1;
+}
+
+.brand-tagline {
+  font-size: 0.58rem;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #A9BBC9;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+/* 2. Center Desktop Navigation Links */
+.desktop-nav {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.65rem;
+  flex-shrink: 1;
+  white-space: nowrap;
+}
+
+.nav-link {
+  color: #A9BBC9;
+  font-size: 0.79rem;
+  font-weight: 500;
+  text-decoration: none;
+  padding: 5px 4px;
+  position: relative;
+  transition: color 0.2s ease;
+  white-space: nowrap !important;
+  flex-shrink: 0;
+}
+
+.nav-link:hover {
+  color: #16B8D8;
+}
+
+.nav-link.active {
+  color: #16B8D8;
+  font-weight: 700;
+}
+
+.nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 2px;
+  right: 2px;
+  height: 2.5px;
+  background-color: #16B8D8;
+  border-radius: 2px;
+  box-shadow: 0 0 8px rgba(22, 184, 216, 0.7);
+}
+
+/* 3. Right Actions Cluster (Location -> Lang -> Notif -> Operator -> Ask OCEANIS) */
+.navbar-right-group,
+.navbar-actions {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+/* Dynamic Active Location Button */
+.navbar-active-loc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  background: rgba(8, 42, 67, 0.7);
+  border: 1px solid rgba(22, 184, 216, 0.4);
+  border-radius: 18px;
+  color: #16B8D8;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.navbar-active-loc-btn:hover {
+  background: rgba(22, 184, 216, 0.15);
+  border-color: #16B8D8;
+  box-shadow: 0 0 8px rgba(22, 184, 216, 0.3);
+  transform: translateY(-1px);
+}
+
+.navbar-loc-pin {
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+.navbar-loc-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 105px;
+  color: #F4F7FA;
+  font-weight: 700;
+}
+
+.navbar-loc-change-tag {
+  font-size: 0.62rem;
+  font-weight: 600;
+  background: rgba(22, 184, 216, 0.2);
+  color: #16B8D8;
+  padding: 1px 4px;
+  border-radius: 3px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* Language Selector */
+.lang-selector-wrapper {
+  position: relative;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.lang-selector-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  background: rgba(8, 42, 67, 0.65);
+  border: 1px solid rgba(8, 127, 181, 0.35);
+  border-radius: 18px;
+  color: #F4F7FA;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.lang-selector-btn:hover {
+  background: rgba(8, 42, 67, 0.9);
+  border-color: #16B8D8;
+  color: #16B8D8;
+}
+
+.lang-globe-icon {
+  width: 13px;
+  height: 13px;
+  color: #16B8D8;
+  flex-shrink: 0;
+}
+
+.lang-current {
+  white-space: nowrap;
+}
+
+.lang-chevron {
+  width: 11px;
+  height: 11px;
+  color: #A9BBC9;
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.lang-chevron.open {
+  transform: rotate(180deg);
+}
+
+.lang-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background: #061827;
+  border: 1px solid rgba(8, 127, 181, 0.4);
+  border-radius: 10px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+  padding: 6px;
+  min-width: 150px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 1010;
+}
+
+.lang-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 10px;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  color: #A9BBC9;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.lang-option:hover {
+  background: rgba(8, 42, 67, 0.8);
+  color: #16B8D8;
+}
+
+.lang-option.active {
+  background: rgba(22, 184, 216, 0.15);
+  color: #16B8D8;
+  font-weight: 700;
+}
+
+.lang-option-code {
+  font-size: 0.65rem;
+  color: #6C8296;
+}
+
+/* Notification Bell */
+.notif-wrapper {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.navbar-icon-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(8, 42, 67, 0.65);
+  border: 1px solid rgba(8, 127, 181, 0.35);
+  color: #F4F7FA;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.navbar-icon-btn:hover {
+  background: rgba(8, 42, 67, 0.9);
+  border-color: #16B8D8;
+  color: #16B8D8;
+}
+
+.navbar-icon-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.notif-badge-dot {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f59e0b;
+  border: 1px solid #061827;
+}
+
+.notif-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 300px;
+  background: #061827;
+  border: 1px solid rgba(8, 127, 181, 0.4);
+  border-radius: 12px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+  padding: 12px;
+  z-index: 1010;
+}
+
+.notif-menu-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(8, 127, 181, 0.25);
+  margin-bottom: 8px;
+}
+
+.notif-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #16B8D8;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.notif-count {
+  font-size: 0.65rem;
+  background: rgba(245, 158, 11, 0.2);
+  color: #fbbf24;
+  padding: 2px 6px;
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+.notif-item {
+  display: flex;
+  gap: 8px;
+  padding: 6px 4px;
+  border-bottom: 1px solid rgba(8, 127, 181, 0.15);
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background 0.15s ease;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+
+.notif-item:hover {
+  background: rgba(8, 42, 67, 0.5);
+}
+
+.notif-item:last-child {
+  border-bottom: none;
+}
+
+.notif-icon {
+  font-size: 1rem;
+}
+
+.notif-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.notif-heading {
+  font-size: 0.78rem;
+  color: #F4F7FA;
+  font-weight: 600;
+}
+
+.notif-desc {
+  font-size: 0.72rem;
+  color: #A9BBC9;
+  line-height: 1.25;
+}
+
+.notif-time {
+  font-size: 0.65rem;
+  color: #6C8296;
+}
+
+/* Operator Profile Badge (Dynamic Location-Aware) */
+.operator-profile-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px 3px 5px;
+  background: rgba(8, 42, 67, 0.65);
+  border: 1px solid rgba(8, 127, 181, 0.35);
+  border-radius: 18px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.operator-profile-badge:hover {
+  background: rgba(8, 42, 67, 0.9);
+  border-color: #16B8D8;
+}
+
+.operator-avatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #082A43;
+  color: #16B8D8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.operator-avatar svg {
+  width: 12px;
+  height: 12px;
+}
+
+.operator-info {
+  display: flex;
+  flex-direction: column;
+  white-space: nowrap;
+}
+
+.operator-name {
+  font-size: 0.71rem;
+  font-weight: 700;
+  color: #F4F7FA;
+  line-height: 1.1;
+  white-space: nowrap;
+  max-width: 110px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.operator-role {
+  font-size: 0.58rem;
+  color: #A9BBC9;
+  white-space: nowrap;
+}
+
+/* Ask OCEANIS CTA Button (Signature Cyan, Clean Sizing, Always Visible) */
+.btn-launch-header {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 13px;
+  background: linear-gradient(135deg, #087FB5 0%, #16B8D8 100%);
+  color: #061827 !important;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-weight: 700;
+  font-size: 0.79rem;
+  border-radius: 20px;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(22, 184, 216, 0.35);
+  transition: all 0.2s ease;
+  white-space: nowrap !important;
+  flex-shrink: 0;
+}
+
+.btn-launch-header:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(22, 184, 216, 0.55);
+}
+
+.btn-arrow {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+}
+
+/* Mobile Toggle */
+.mobile-toggle-btn {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 22px;
+  height: 16px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.hamburger-bar {
+  width: 100%;
+  height: 2px;
+  background: #F4F7FA;
+  border-radius: 1px;
+  transition: all 0.2s ease;
+}
+
+.mobile-toggle-btn.open .hamburger-bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.mobile-toggle-btn.open .hamburger-bar:nth-child(2) {
+  opacity: 0;
+}
+
+.mobile-toggle-btn.open .hamburger-bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Mobile Drawer */
+.mobile-nav-drawer {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: #061827;
+  border-bottom: 1px solid rgba(8, 127, 181, 0.3);
+  padding: 18px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
+  z-index: 999;
+  max-height: calc(100dvh - var(--navbar-height, 70px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.mobile-nav-links {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.mobile-link {
+  color: #F4F7FA;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(8, 127, 181, 0.15);
+}
+
+.mobile-link:hover {
+  color: #16B8D8;
+}
+
+/* ===================================================================
+   RESPONSIVE SCALING BREAKPOINTS (Ensuring zero overflow from 1280px to 1920px)
+   =================================================================== */
+
+@media (min-width: 1600px) {
+  .navbar-container {
+    padding: 0 28px;
+  }
+  .desktop-nav {
+    gap: 0.95rem;
+  }
+  .nav-link {
+    font-size: 0.82rem;
+  }
+  .navbar-right-group {
+    gap: 9px;
+  }
+}
+
+@media (max-width: 1440px) {
+  .navbar-container {
+    padding: 0 16px;
+    gap: 6px;
+  }
+  .desktop-nav {
+    gap: 0.55rem;
+  }
+  .nav-link {
+    font-size: 0.77rem;
+  }
+  .navbar-right-group {
+    gap: 6px;
+  }
+}
+
+@media (max-width: 1300px) {
+  .navbar-container {
+    padding: 0 12px;
+  }
+  .desktop-nav {
+    gap: 0.45rem;
+  }
+  .nav-link {
+    font-size: 0.75rem;
+  }
+  .navbar-loc-name {
+    max-width: 85px;
+  }
+  .operator-name {
+    max-width: 95px;
+  }
+}
+
+@media (max-width: 1180px) {
+  .brand-tagline {
+    display: none;
+  }
+  .desktop-nav {
+    gap: 0.35rem;
+  }
+  .nav-link {
+    font-size: 0.73rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .desktop-nav {
+    display: none;
+  }
+  .mobile-toggle-btn {
+    display: flex;
+  }
+}
+
+@media (max-width: 900px) {
+  .operator-profile-badge { display: none; }
+}
+
+@media (max-width: 700px) {
+  .navbar-container {
+    padding-inline: 12px;
+  }
+
+  .btn-launch-header { display: none; }
+
+  .navbar-active-loc-btn {
+    width: 38px;
+    height: 38px;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .navbar-loc-name,
+  .navbar-loc-change-tag { display: none; }
+
+  .lang-selector-btn,
+  .navbar-icon-btn {
+    min-width: 38px;
+    min-height: 38px;
+    justify-content: center;
+  }
+
+  .lang-dropdown-menu,
+  .notif-dropdown-menu {
+    position: fixed;
+    top: calc(var(--navbar-height, 70px) + 8px);
+    right: 12px;
+    width: min(300px, calc(100vw - 24px));
+    min-width: 0;
+  }
+
+  .mobile-toggle-btn {
+    width: 38px;
+    height: 38px;
+    padding: 10px 7px;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar-container { gap: 4px; }
+  .navbar-left-group { gap: 7px; }
+  .navbar-right-group { gap: 4px; }
+  .brand-icon-wrapper,
+  .brand-icon { width: 26px; height: 26px; }
+  .brand-name { font-size: 0.98rem; }
+  .lang-current,
+  .lang-chevron { display: none; }
+  .lang-selector-btn { padding: 0; }
+  .mobile-nav-drawer { padding: 14px 16px; }
+  .mobile-link { min-height: 42px; display: flex; align-items: center; }
+}

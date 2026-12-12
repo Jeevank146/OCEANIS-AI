@@ -1,0 +1,2094 @@
+/* ==========================================================================
+   OCEANIS — PROFESSIONAL MARITIME INTELLIGENCE & HERO STYLES
+   Exact reproduction of Reference 1 (Target / Final Design)
+   Colors:
+   - Deep Navy:        #061827
+   - Dark Ocean:       #082A43
+   - Ocean Blue:       #0B4F73
+   - Institutional:    #087FB5
+   - Marine Cyan:      #16B8D8
+   - Primary Text:     #F4F7FA
+   - Secondary Text:   #A9BBC9
+   ========================================================================== */
+
+
+.landing-page-root {
+  min-height: 200vh;
+  display: flex;
+  flex-direction: column;
+  background: #061827;
+  color: #F4F7FA;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  overflow-x: clip;
+}
+
+
+/* Full-Screen Hero Viewport */
+.landing-hero-section {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 68px 0 0;
+  box-sizing: border-box;
+}
+
+/* Background Carousel */
+.landing-bg-carousel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.landing-bg-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: scale(1.01);
+  will-change: opacity;
+}
+
+.landing-bg-slide.active {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-bg-slide {
+    transition: none !important;
+  }
+}
+
+/* Atmospheric Overlays - Optimized so Indian Coastline & Ships are Clearly Visible */
+.landing-overlay-base {
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 24, 39, 0.38);
+  z-index: 2;
+}
+
+.landing-overlay-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(6, 24, 39, 0.88) 0%, rgba(6, 24, 39, 0.62) 46%, rgba(6, 24, 39, 0.22) 100%);
+  z-index: 3;
+}
+
+.landing-overlay-vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(6, 24, 39, 0.5) 0%, transparent 35%, rgba(6, 24, 39, 0.92) 100%);
+  z-index: 4;
+}
+
+/* Carousel Manual Controls Bar */
+.carousel-controls-bar {
+  position: absolute;
+  top: 250px;
+  right: 250px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(6, 24, 39, 0.75);
+  padding: 5px 12px;
+  border-radius: 20px;
+  border: 1px solid rgba(8, 127, 181, 0.3);
+  backdrop-filter: blur(8px);
+}
+
+.btn-carousel-nav {
+  background: transparent;
+  border: none;
+  color: #A9BBC9;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+  transition: color 0.2s, background 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-carousel-nav:hover,
+.btn-carousel-nav:focus-visible {
+  color: #16B8D8;
+  background: rgba(22, 184, 216, 0.15);
+  outline: none;
+}
+
+.carousel-pagination-strip {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.pagination-dot {
+  background: transparent;
+  border: none;
+  padding: 3px 1px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.pagination-dot .dot-fill {
+  display: block;
+  width: 12px;
+  height: 3.5px;
+  border-radius: 2px;
+  background: rgba(169, 187, 201, 0.35);
+  transition: all 0.25s ease;
+}
+
+.pagination-dot.active .dot-fill {
+  width: 22px;
+  background: #16B8D8;
+  box-shadow: 0 0 8px rgba(22, 184, 216, 0.65);
+}
+
+.pagination-dot:hover .dot-fill {
+  background: rgba(22, 184, 216, 0.7);
+}
+
+/* Hero Content Container */
+.landing-hero-container {
+  position: relative;
+  z-index: 5;
+  max-width: 1440px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 32px 32px 16px;
+  box-sizing: border-box;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.landing-hero-grid {
+  display: grid;
+  grid-template-columns: 1.18fr 0.92fr;
+  gap: 40px;
+  align-items: center;
+  width: 100%;
+}
+
+/* Left Hero Column */
+.landing-left-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.landing-platform-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(8, 42, 67, 0.85);
+  border: 1px solid rgba(22, 184, 216, 0.45);
+  padding: 5px 14px;
+  border-radius: 20px;
+  width: fit-content;
+  margin-bottom: 22px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 0 12px rgba(22, 184, 216, 0.15);
+}
+
+.badge-beacon-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #16B8D8;
+  box-shadow: 0 0 8px #16B8D8;
+  animation: pulse-beacon 2s infinite ease-in-out;
+}
+
+@keyframes pulse-beacon {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.8); }
+}
+
+.badge-text {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  color: #16B8D8;
+  text-transform: uppercase;
+}
+
+/* Exact 3-Line Large Hero Title */
+.landing-headline {
+  font-size: 48px;
+  line-height: 1.15;
+  font-weight: 800;
+  color: #F4F7FA;
+  margin: 0 0 20px 0;
+  letter-spacing: -0.6px;
+}
+
+.landing-headline .accent-cyan {
+  color: #16B8D8;
+  text-shadow: 0 0 20px rgba(22, 184, 216, 0.35);
+}
+
+.landing-supporting-text {
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: #A9BBC9;
+  margin: 0 0 32px 0;
+  max-width: 540px;
+}
+
+/* 3 Horizontal Compact Capability Cards */
+.landing-capabilities-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  max-width: 660px;
+}
+
+.capability-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  background: rgba(6, 24, 39, 0.7);
+  border: 1px solid rgba(8, 127, 181, 0.3);
+  border-radius: 12px;
+  padding: 14px 14px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: inherit;
+  backdrop-filter: blur(8px);
+}
+
+.capability-card:hover,
+.capability-card:focus-visible {
+  background: rgba(8, 42, 67, 0.85);
+  border-color: #16B8D8;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4), 0 0 12px rgba(22, 184, 216, 0.2);
+  outline: none;
+}
+
+.cap-icon-box {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: rgba(8, 127, 181, 0.25);
+  border: 1px solid rgba(22, 184, 216, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #16B8D8;
+  flex-shrink: 0;
+}
+
+.cap-icon-box svg {
+  width: 17px;
+  height: 17px;
+}
+
+.cap-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cap-text strong {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #F4F7FA;
+  line-height: 1.25;
+}
+
+.cap-text span {
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: #A9BBC9;
+}
+
+/* Right Hero Column: Professional Translucent Dark Marine Operating Area Panel */
+.landing-right-card-wrapper {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.marine-operating-panel {
+  background: rgba(6, 24, 39, 0.86);
+  border: 1px solid rgba(8, 127, 181, 0.35);
+  border-radius: 18px;
+  padding: 28px 26px;
+  width: 100%;
+  max-width: 560px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55), 0 0 24px rgba(8, 127, 181, 0.12);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+/* Panel Header */
+.panel-header-section {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.panel-badge-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2px;
+}
+
+.panel-institutional-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #16B8D8;
+  text-transform: uppercase;
+}
+
+.panel-crosshair-icon {
+  width: 14px;
+  height: 14px;
+  color: #16B8D8;
+}
+
+.panel-status-pill {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 10px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.panel-status-pill.status-coastal {
+  background: rgba(22, 184, 216, 0.15);
+  color: #16B8D8;
+  border: 1px solid rgba(22, 184, 216, 0.35);
+}
+
+.panel-status-pill.status-inland {
+  background: rgba(234, 179, 8, 0.15);
+  color: #FACC15;
+  border: 1px solid rgba(234, 179, 8, 0.35);
+}
+
+.panel-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: #F4F7FA;
+  margin: 0;
+  letter-spacing: -0.3px;
+}
+
+.panel-subtitle {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #A9BBC9;
+  margin: 0;
+}
+
+/* Search Form & Autocomplete Dropdown */
+.panel-search-container {
+  position: relative;
+  width: 100%;
+}
+
+.search-form {
+  width: 100%;
+}
+
+.search-input-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  width: 16px;
+  height: 16px;
+  color: #16B8D8;
+  pointer-events: none;
+}
+
+.marine-search-input {
+  width: 100%;
+  padding: 10px 34px 10px 36px;
+  background: rgba(8, 42, 67, 0.6);
+  border: 1px solid rgba(8, 127, 181, 0.35);
+  border-radius: 8px;
+  color: #F4F7FA;
+  font-size: 13px;
+  font-family: inherit;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.marine-search-input:focus {
+  outline: none;
+  border-color: #16B8D8;
+  background: rgba(8, 42, 67, 0.9);
+  box-shadow: 0 0 10px rgba(22, 184, 216, 0.3);
+}
+
+.marine-search-input::placeholder {
+  color: #6C8296;
+}
+
+.btn-clear-input {
+  position: absolute;
+  right: 10px;
+  background: transparent;
+  border: none;
+  color: #A9BBC9;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.btn-clear-input:hover {
+  color: #F4F7FA;
+}
+
+.search-results-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: #061827;
+  border: 1px solid rgba(22, 184, 216, 0.4);
+  border-radius: 8px;
+  max-height: 240px;
+  overflow-y: auto;
+  z-index: 100;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.search-result-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  color: #F4F7FA;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s ease;
+  width: 100%;
+  font-family: inherit;
+}
+
+.search-result-item:hover {
+  background: rgba(8, 42, 67, 0.85);
+}
+
+.result-item-main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.result-loc-pin {
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.result-loc-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  overflow: hidden;
+}
+
+.result-loc-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #F4F7FA;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.result-loc-meta {
+  font-size: 11px;
+  color: #A9BBC9;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.result-tag {
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.result-tag.tag-coastal {
+  background: rgba(22, 184, 216, 0.15);
+  color: #16B8D8;
+}
+
+.result-tag.tag-inland {
+  background: rgba(234, 179, 8, 0.15);
+  color: #FACC15;
+}
+
+/* 3 Action Buttons */
+.panel-action-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.btn-action-marine {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 6px;
+  background: rgba(8, 42, 67, 0.6);
+  border: 1px solid rgba(8, 127, 181, 0.3);
+  border-radius: 8px;
+  color: #F4F7FA;
+  font-size: 11.5px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn-action-marine svg {
+  width: 13px;
+  height: 13px;
+  color: #16B8D8;
+  flex-shrink: 0;
+}
+
+.btn-action-marine:hover:not(:disabled),
+.btn-action-marine:focus-visible:not(:disabled) {
+  background: rgba(8, 127, 181, 0.25);
+  border-color: #16B8D8;
+  color: #16B8D8;
+  outline: none;
+}
+
+.btn-action-marine:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Alert / Warning Banner */
+.panel-alert-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: rgba(220, 38, 38, 0.15);
+  border: 1px solid rgba(220, 38, 38, 0.4);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.alert-icon {
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.alert-text {
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: #FCA5A5;
+}
+
+/* Coastal Operating Section & Buttons (3x2 Grid) */
+.coastal-operating-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: #16B8D8;
+  text-transform: uppercase;
+}
+
+.section-label-icon {
+  font-size: 13px;
+}
+
+.coastal-buttons-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.coastal-loc-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 7px 8px;
+  background: rgba(8, 42, 67, 0.55);
+  border: 1px solid rgba(8, 127, 181, 0.25);
+  border-radius: 8px;
+  color: #A9BBC9;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.coastal-loc-btn:hover,
+.coastal-loc-btn:focus-visible {
+  background: rgba(8, 42, 67, 0.85);
+  border-color: rgba(22, 184, 216, 0.5);
+  color: #F4F7FA;
+  outline: none;
+}
+
+.coastal-loc-btn.active {
+  background: rgba(22, 184, 216, 0.18);
+  border-color: #16B8D8;
+  color: #16B8D8;
+  font-weight: 700;
+  box-shadow: 0 0 10px rgba(22, 184, 216, 0.25);
+}
+
+.btn-check-icon {
+  font-size: 11px;
+  color: #16B8D8;
+}
+
+/* State-Driven Location Summary Box */
+.location-state-container {
+  width: 100%;
+}
+
+/* STATE 1: Empty Box */
+.state-empty-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: rgba(8, 42, 67, 0.4);
+  border: 1px dashed rgba(8, 127, 181, 0.3);
+  border-radius: 10px;
+}
+
+.empty-marine-pin-icon {
+  width: 18px;
+  height: 18px;
+  color: #16B8D8;
+  flex-shrink: 0;
+}
+
+.empty-marine-text {
+  font-size: 12px;
+  line-height: 1.4;
+  color: #A9BBC9;
+}
+
+/* STATE 2: Selected Box */
+.state-selected-box {
+  background: rgba(8, 42, 67, 0.75);
+  border: 1px solid rgba(22, 184, 216, 0.4);
+  border-radius: 10px;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: inset 0 0 12px rgba(22, 184, 216, 0.08);
+}
+
+.selected-box-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sel-operating-title {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: #16B8D8;
+  text-transform: uppercase;
+}
+
+.sel-port-badge {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #16B8D8;
+  background: rgba(22, 184, 216, 0.15);
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+.selected-box-body {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sel-marine-pin {
+  width: 18px;
+  height: 18px;
+  color: #16B8D8;
+  flex-shrink: 0;
+}
+
+.sel-marine-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  overflow: hidden;
+}
+
+.sel-marine-name {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #F4F7FA;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sel-marine-coords {
+  font-size: 11px;
+  color: #A9BBC9;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* STATE 3: Resolving Box */
+.state-resolving-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: rgba(8, 42, 67, 0.6);
+  border: 1px solid rgba(8, 127, 181, 0.4);
+  border-radius: 10px;
+}
+
+.resolving-radar-pulse {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(22, 184, 216, 0.3);
+  border-top-color: #16B8D8;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.resolving-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.resolving-text strong {
+  font-size: 12.5px;
+  color: #F4F7FA;
+}
+
+.resolving-text span {
+  font-size: 11px;
+  color: #A9BBC9;
+}
+
+/* STATE 5: Inland Box */
+.state-inland-box {
+  background: rgba(234, 179, 8, 0.12);
+  border: 1px solid rgba(234, 179, 8, 0.35);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.inland-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.inland-badge {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #FACC15;
+  letter-spacing: 0.8px;
+}
+
+.inland-distance {
+  font-size: 10.5px;
+  color: #FEF08A;
+  font-weight: 600;
+}
+
+.inland-name {
+  font-size: 13px;
+  color: #F4F7FA;
+}
+
+.inland-reason {
+  font-size: 11px;
+  line-height: 1.35;
+  color: #FEF08A;
+  margin: 0;
+}
+
+/* Panel Footer & Primary CTA Button */
+.panel-footer-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.btn-continue-marine {
+  width: 100%;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  border: none;
+}
+
+.btn-continue-marine.enabled {
+  background: linear-gradient(135deg, #087FB5 0%, #16B8D8 100%);
+  color: #061827;
+  box-shadow: 0 4px 16px rgba(22, 184, 216, 0.35);
+}
+
+.btn-continue-marine.enabled:hover,
+.btn-continue-marine.enabled:focus-visible {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 22px rgba(22, 184, 216, 0.5);
+  outline: none;
+}
+
+.btn-continue-marine.disabled {
+  background: rgba(8, 42, 67, 0.6);
+  color: #6C8296;
+  border: 1px solid rgba(8, 127, 181, 0.2);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.panel-telemetry-note {
+  font-size: 10.5px;
+  line-height: 1.35;
+  color: #6C8296;
+  text-align: center;
+}
+
+/* Bottom Institutional Marine Data Source Strip */
+.landing-bottom-data-strip {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  background: rgba(6, 24, 39, 0.85);
+  border-top: 1px solid rgba(8, 127, 181, 0.2);
+  padding: 12px 32px;
+  box-sizing: border-box;
+}
+
+.bottom-strip-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.bottom-left-sources {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.ocean-region-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #16B8D8;
+  font-style: italic;
+}
+
+.institutional-source-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.institutional-source-item:hover {
+  opacity: 0.85;
+}
+
+.source-icon-wrap {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(8, 42, 67, 0.8);
+  border: 1px solid rgba(22, 184, 216, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #16B8D8;
+}
+
+.source-icon-wrap svg {
+  width: 13px;
+  height: 13px;
+}
+
+.source-text-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.source-org {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #F4F7FA;
+  line-height: 1.1;
+}
+
+.source-desc {
+  font-size: 9.5px;
+  color: #A9BBC9;
+}
+
+.bottom-right-motto {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color: #6C8296;
+}
+
+/* Responsive Layout */
+@media (max-width: 1100px) {
+  .landing-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .landing-right-card-wrapper {
+    justify-content: center;
+  }
+
+  .marine-operating-panel {
+    max-width: 580px;
+  }
+
+  .carousel-controls-bar {
+    top: 76px;
+    right: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .landing-headline {
+    font-size: 32px;
+  }
+
+  .landing-capabilities-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .panel-action-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .coastal-buttons-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .bottom-strip-container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.quick-access-helper-text {
+  font-size: 0.72rem;
+  color: #8da4b8;
+  margin-top: 6px;
+  text-align: center;
+  font-style: italic;
+}
+
+.empty-box-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.empty-marine-badge {
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+/* ==========================================================
+   OCEANIS — PREMIUM MARINE INTELLIGENCE HOME PAGE
+   Additive visual refinement — existing functionality intact
+   ========================================================== */
+
+.landing-page-root {
+  background: #041321;
+  color: #f4f8fc;
+}
+
+.landing-hero-section {
+  min-height: max(760px, calc(100vh - 68px));
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* Background image visibility */
+.landing-bg-slide {
+  background-position: center center;
+  transform: scale(1.035);
+  transition: opacity 1s ease, transform 7s ease;
+}
+
+.landing-bg-slide.active {
+  transform: scale(1);
+}
+
+.landing-overlay-base {
+  background: rgba(3, 15, 27, 0.24);
+}
+
+.landing-overlay-gradient {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(3, 15, 27, 0.88) 0%,
+      rgba(3, 18, 32, 0.68) 42%,
+      rgba(3, 18, 32, 0.28) 100%
+    );
+}
+
+.landing-overlay-vignette {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(3, 15, 27, 0.28) 0%,
+      transparent 38%,
+      rgba(3, 15, 27, 0.65) 100%
+    );
+}
+
+/* Hero layout */
+.landing-hero-container {
+  max-width: 1540px;
+  padding: clamp(38px, 5vw, 76px) clamp(22px, 4vw, 64px) 44px;
+}
+
+.landing-hero-grid {
+  grid-template-columns: minmax(0, 1.12fr) minmax(420px, 0.88fr);
+  gap: clamp(36px, 5vw, 84px);
+  align-items: center;
+}
+
+.landing-left-col {
+  max-width: 760px;
+}
+
+.landing-platform-badge {
+  padding: 8px 16px;
+  margin-bottom: 28px;
+  border-radius: 30px;
+  background: rgba(5, 31, 49, 0.78);
+  border-color: rgba(22, 184, 216, 0.48);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.16);
+}
+
+.badge-text {
+  font-size: 10px;
+  letter-spacing: 1.7px;
+}
+
+.landing-headline {
+  max-width: 780px;
+  font-size: clamp(3rem, 5.2vw, 5.1rem);
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+  font-weight: 800;
+  margin-bottom: 24px;
+  text-wrap: balance;
+}
+
+.landing-headline .accent-cyan {
+  color: #19c5e5;
+  text-shadow: 0 0 34px rgba(22, 184, 216, 0.28);
+}
+
+.landing-supporting-text {
+  max-width: 610px;
+  font-size: clamp(15px, 1.2vw, 17px);
+  line-height: 1.8;
+  color: rgba(222, 235, 245, 0.84);
+  margin-bottom: 34px;
+}
+
+/* Capability cards */
+.landing-capabilities-grid {
+  max-width: 760px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.capability-card {
+  min-height: 150px;
+  padding: 19px 17px;
+  border-radius: 15px;
+  background: rgba(5, 25, 41, 0.76);
+  border: 1px solid rgba(72, 170, 207, 0.24);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  transition: transform 220ms ease, border-color 220ms ease,
+    background 220ms ease, box-shadow 220ms ease;
+}
+
+.capability-card:hover {
+  transform: translateY(-5px);
+  background: rgba(8, 43, 65, 0.91);
+  border-color: rgba(22, 184, 216, 0.7);
+  box-shadow: 0 16px 35px rgba(0, 0, 0, 0.24);
+}
+
+.cap-icon-box {
+  width: 39px;
+  height: 39px;
+  border-radius: 11px;
+  background: rgba(22, 184, 216, 0.12);
+  border-color: rgba(22, 184, 216, 0.36);
+}
+
+.cap-text strong {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.cap-text span {
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: #b3c6d5;
+}
+
+/* Location panel — premium glass surface */
+.landing-right-card-wrapper {
+  justify-content: flex-end;
+  width: 100%;
+}
+
+.marine-operating-panel {
+  max-width: 490px;
+  padding: clamp(22px, 2.2vw, 30px);
+  gap: 19px;
+  border-radius: 22px;
+  background: rgba(4, 23, 38, 0.91);
+  border: 1px solid rgba(60, 180, 215, 0.32);
+  box-shadow:
+    0 28px 80px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.055);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+.panel-header-section {
+  gap: 8px;
+}
+
+.panel-institutional-badge {
+  font-size: 10px;
+  letter-spacing: 1.2px;
+}
+
+.panel-title {
+  font-size: clamp(23px, 2vw, 28px);
+  letter-spacing: -0.7px;
+}
+
+.panel-subtitle {
+  font-size: 13px;
+  line-height: 1.65;
+  color: #a9bdcc;
+}
+
+/* Search field */
+.marine-search-input {
+  min-height: 48px;
+  padding: 12px 38px;
+  border-radius: 11px;
+  background: rgba(9, 42, 64, 0.74);
+  border: 1px solid rgba(57, 151, 188, 0.32);
+  font-size: 13px;
+}
+
+.marine-search-input:focus {
+  border-color: #19c5e5;
+  box-shadow: 0 0 0 3px rgba(22, 184, 216, 0.12);
+}
+
+/* Action buttons */
+.panel-action-buttons {
+  gap: 9px;
+}
+
+.btn-action-marine {
+  min-height: 43px;
+  padding: 9px 7px;
+  border-radius: 10px;
+  background: rgba(8, 44, 67, 0.72);
+  border-color: rgba(56, 156, 192, 0.3);
+  font-size: 11.5px;
+}
+
+.btn-action-marine:hover:not(:disabled) {
+  background: rgba(13, 77, 105, 0.75);
+  border-color: #19c5e5;
+}
+
+/* Quick access locations */
+.coastal-operating-section {
+  gap: 11px;
+}
+
+.section-label {
+  font-size: 10px;
+  letter-spacing: 1.15px;
+}
+
+.coastal-buttons-grid {
+  gap: 9px;
+}
+
+.coastal-loc-btn {
+  min-height: 39px;
+  padding: 9px;
+  border-radius: 9px;
+  background: rgba(9, 43, 65, 0.7);
+  border-color: rgba(57, 151, 188, 0.25);
+  font-size: 11.5px;
+}
+
+.coastal-loc-btn.active {
+  background: rgba(22, 184, 216, 0.14);
+  border-color: #19c5e5;
+  box-shadow: inset 0 0 0 1px rgba(22, 184, 216, 0.1);
+}
+
+/* Selected location state */
+.state-selected-box {
+  padding: 15px;
+  border-radius: 12px;
+  background: rgba(7, 49, 70, 0.72);
+  border-color: rgba(22, 184, 216, 0.4);
+}
+
+.sel-marine-name {
+  font-size: 13px;
+}
+
+.sel-marine-coords {
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+
+.state-empty-box,
+.state-resolving-box,
+.state-inland-box {
+  border-radius: 12px;
+  padding: 14px;
+}
+
+/* Primary action */
+.btn-continue-marine {
+  min-height: 49px;
+  border-radius: 11px;
+  font-size: 13px;
+  letter-spacing: 0.1px;
+}
+
+.btn-continue-marine.enabled {
+  background: linear-gradient(110deg, #087fb5, #16b8d8);
+  box-shadow: 0 8px 25px rgba(8, 127, 181, 0.24);
+}
+
+.btn-continue-marine.enabled:hover {
+  box-shadow: 0 12px 30px rgba(22, 184, 216, 0.32);
+}
+
+.panel-telemetry-note {
+  color: #91a9ba;
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+/* Carousel controls */
+.carousel-controls-bar {
+  top: 20px;
+  right: clamp(18px, 3vw, 42px);
+  border-radius: 24px;
+  background: rgba(4, 22, 36, 0.72);
+  border-color: rgba(63, 166, 202, 0.25);
+  backdrop-filter: blur(14px);
+}
+
+.pagination-dot {
+  min-width: 16px;
+  min-height: 24px;
+  justify-content: center;
+}
+
+.btn-carousel-nav:focus-visible,
+.pagination-dot:focus-visible,
+.capability-card:focus-visible,
+.btn-action-marine:focus-visible,
+.coastal-loc-btn:focus-visible,
+.btn-continue-marine:focus-visible,
+.btn-clear-input:focus-visible {
+  outline: 2px solid #38d5f0;
+  outline-offset: 3px;
+}
+
+/* Institutional source strip */
+.landing-bottom-data-strip {
+  padding: 18px clamp(20px, 4vw, 58px);
+  background: rgba(3, 17, 29, 0.94);
+  border-top: 1px solid rgba(60, 160, 195, 0.2);
+  backdrop-filter: blur(14px);
+}
+
+.bottom-strip-container {
+  max-width: 1540px;
+}
+
+.bottom-left-sources {
+  gap: clamp(16px, 2.2vw, 32px);
+}
+
+.institutional-source-item {
+  border-radius: 8px;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.institutional-source-item:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+.source-icon-wrap {
+  width: 31px;
+  height: 31px;
+}
+
+.source-org {
+  font-size: 12px;
+}
+
+.source-desc {
+  font-size: 10px;
+}
+
+.bottom-right-motto {
+  color: #91a9ba;
+  letter-spacing: 1.3px;
+}
+
+/* Large desktop */
+@media (min-width: 1500px) {
+  .landing-hero-container {
+    max-width: 1640px;
+  }
+
+  .landing-hero-grid {
+    gap: 90px;
+  }
+}
+
+/* Tablet and smaller laptops */
+@media (max-width: 1100px) {
+  .landing-hero-section {
+    min-height: auto;
+  }
+
+  .landing-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 38px;
+  }
+
+  .landing-left-col {
+    max-width: 820px;
+  }
+
+  .landing-right-card-wrapper {
+    justify-content: flex-start;
+  }
+
+  .marine-operating-panel {
+    max-width: 650px;
+  }
+
+  .carousel-controls-bar {
+    top: 18px;
+    right: 20px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .landing-hero-container {
+    padding: 65px 20px 32px;
+  }
+
+  .landing-hero-grid {
+    gap: 30px;
+  }
+
+  .landing-headline {
+    font-size: clamp(2.45rem, 9vw, 3.5rem);
+    line-height: 1.08;
+  }
+
+  .landing-supporting-text {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .landing-capabilities-grid {
+    grid-template-columns: 1fr;
+    max-width: 100%;
+  }
+
+  .capability-card {
+    min-height: 0;
+    flex-direction: row;
+    align-items: center;
+    padding: 15px;
+  }
+
+  .marine-operating-panel {
+    max-width: 100%;
+    padding: 21px 17px;
+  }
+
+  .panel-action-buttons {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .btn-action-marine {
+    white-space: normal;
+    flex-direction: column;
+    gap: 4px;
+    min-height: 58px;
+    text-align: center;
+  }
+
+  .coastal-buttons-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .carousel-controls-bar {
+    display: none;
+  }
+
+  .bottom-strip-container,
+  .bottom-left-sources {
+    align-items: flex-start;
+  }
+
+  .bottom-strip-container {
+    flex-direction: column;
+  }
+
+  .bottom-right-motto {
+    line-height: 1.8;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 430px) {
+  .landing-hero-container {
+    padding-inline: 15px;
+  }
+
+  .landing-headline {
+    font-size: clamp(2.15rem, 10vw, 2.8rem);
+  }
+
+  .marine-operating-panel {
+    padding: 18px 14px;
+  }
+
+  .panel-action-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .btn-action-marine {
+    flex-direction: row;
+    min-height: 43px;
+  }
+
+  .bottom-left-sources {
+    gap: 15px;
+  }
+
+  .ocean-region-label {
+    width: 100%;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .landing-bg-slide,
+  .capability-card,
+  .institutional-source-item,
+  .btn-continue-marine {
+    transition: none !important;
+  }
+
+  .landing-bg-slide.active {
+    transform: none;
+  }
+
+  .capability-card:hover,
+  .institutional-source-item:hover {
+    transform: none;
+  }
+
+  .badge-beacon-dot,
+  .resolving-radar-pulse {
+    animation: none !important;
+  }
+}
+
+
+/* ==========================================================================
+   OCEANIS — CONSOLIDATED HOME PAGE LAYOUT CORRECTION
+   Keeps the location panel unclipped and aligns the carousel to the panel.
+   ========================================================================== */
+
+.landing-hero-section {
+  min-height: max(720px, calc(100vh - 68px));
+  height: auto;
+  overflow: visible;
+  overflow-x: clip;
+  padding-bottom: 32px;
+}
+
+.landing-hero-container {
+  max-width: 1540px;
+  padding: clamp(28px, 3vw, 46px) clamp(22px, 4vw, 64px) 36px;
+  align-items: center;
+}
+
+.landing-hero-grid {
+  grid-template-columns: minmax(0, 1.08fr) minmax(420px, 0.92fr);
+  gap: clamp(28px, 3vw, 52px);
+  align-items: center;
+}
+
+.landing-left-col {
+  min-width: 0;
+  max-width: 760px;
+}
+
+.landing-right-card-wrapper {
+  width: 100%;
+  max-width: 490px;
+  justify-self: end;
+  justify-content: stretch;
+  min-width: 0;
+}
+
+.marine-operating-panel {
+  width: 100%;
+  max-width: 490px;
+  min-width: 0;
+  height: auto;
+  max-height: none;
+  padding: clamp(20px, 2vw, 26px);
+  gap: 15px;
+  box-sizing: border-box;
+}
+
+.panel-action-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  align-items: stretch;
+}
+
+.btn-action-marine {
+  min-width: 0;
+  min-height: 43px;
+  padding: 8px 7px;
+  gap: 6px;
+  justify-content: center;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.25;
+}
+
+.btn-action-marine svg { flex: 0 0 auto; }
+
+.coastal-buttons-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.coastal-loc-btn, .sel-marine-details { min-width: 0; }
+
+.sel-marine-name,
+.sel-marine-coords {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.panel-footer-section { width: 100%; }
+
+.btn-continue-marine {
+  width: 100%;
+  min-height: 48px;
+}
+
+.panel-telemetry-note {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Same width and right edge as the location panel. */
+.carousel-controls-bar {
+  top: 18px;
+  right: clamp(22px, 4vw, 64px);
+  left: auto;
+  width: min(490px, calc(100% - 2 * clamp(22px, 4vw, 64px)));
+  max-width: 490px;
+  min-height: 40px;
+  margin: 0;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 5px 10px;
+}
+
+.carousel-pagination-strip {
+  flex: 1 1 auto;
+  min-width: 0;
+  justify-content: center;
+}
+
+/* Compact desktop spacing on shorter screens; never clip panel content. */
+@media (min-width: 1101px) and (max-height: 850px) {
+  .landing-hero-section {
+    min-height: max(680px, calc(100vh - 68px));
+    padding-bottom: 24px;
+  }
+
+  .landing-hero-container { padding-top: 28px; padding-bottom: 24px; }
+  .landing-hero-grid { gap: clamp(24px, 2.5vw, 38px); }
+
+  .landing-headline {
+    font-size: clamp(2.8rem, 4.3vw, 4.25rem);
+    line-height: 1.06;
+    margin-bottom: 18px;
+  }
+
+  .landing-platform-badge { margin-bottom: 18px; }
+
+  .landing-supporting-text {
+    margin-bottom: 22px;
+    line-height: 1.65;
+  }
+
+  .capability-card { min-height: 126px; padding: 14px; gap: 8px; }
+  .marine-operating-panel { padding: 20px; gap: 12px; }
+  .panel-header-section { gap: 5px; }
+  .coastal-operating-section { gap: 8px; }
+  .coastal-loc-btn { min-height: 35px; padding: 7px; }
+  .state-selected-box { padding: 11px 12px; }
+  .panel-footer-section { gap: 6px; }
+
+  .btn-continue-marine {
+    min-height: 44px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+}
+
+/* Tablet: stack hero and center the carousel over the location panel. */
+@media (max-width: 1100px) {
+  .landing-hero-section { min-height: auto; padding-bottom: 28px; }
+
+  .landing-hero-container { padding: 76px 28px 34px; }
+
+  .landing-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+
+  .landing-left-col { max-width: 820px; }
+
+  .landing-right-card-wrapper {
+    max-width: 650px;
+    justify-self: center;
+    justify-content: stretch;
+  }
+
+  .marine-operating-panel { max-width: 650px; }
+
+  .carousel-controls-bar {
+    top: 16px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: min(650px, calc(100% - 56px));
+    max-width: 650px;
+  }
+}
+
+/* Mobile: natural vertical flow and no fixed panel height. */
+@media (max-width: 768px) {
+  .landing-hero-container { padding: 68px 20px 30px; }
+  .landing-hero-grid { gap: 26px; }
+  .landing-headline { font-size: clamp(2.35rem, 8.5vw, 3.5rem); line-height: 1.08; }
+
+  .landing-capabilities-grid {
+    grid-template-columns: 1fr;
+    max-width: 100%;
+  }
+
+  .capability-card {
+    min-height: 0;
+    flex-direction: row;
+    align-items: center;
+    padding: 15px;
+  }
+
+  .landing-right-card-wrapper,
+  .marine-operating-panel {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .marine-operating-panel { padding: 20px 17px; gap: 14px; }
+
+  .panel-action-buttons { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  .btn-action-marine {
+    min-height: 58px;
+    flex-direction: column;
+    white-space: normal;
+    font-size: 11px;
+  }
+
+  .coastal-buttons-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .carousel-controls-bar { display: none; }
+
+  .bottom-strip-container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .bottom-left-sources { align-items: flex-start; flex-wrap: wrap; }
+}
+
+@media (max-width: 520px) {
+  .landing-hero-container { padding-inline: 15px; }
+  .marine-operating-panel { padding: 18px 14px; }
+  .panel-action-buttons { grid-template-columns: 1fr; }
+
+  .btn-action-marine {
+    min-height: 43px;
+    flex-direction: row;
+    font-size: 12px;
+  }
+
+  .sel-marine-name,
+  .sel-marine-coords { white-space: normal; }
+}
+
+/* Visible keyboard focus for interactive controls. */
+.btn-carousel-nav:focus-visible,
+.pagination-dot:focus-visible,
+.capability-card:focus-visible,
+.btn-action-marine:focus-visible,
+.coastal-loc-btn:focus-visible,
+.btn-continue-marine:focus-visible,
+.btn-clear-input:focus-visible {
+  outline: 2px solid #38d5f0;
+  outline-offset: 3px;
+}
+
+
+/* ==========================================================
+   OCEANIS HOME PAGE — FINAL DESKTOP FIT & LOCATION CONTROLS
+   Overrides only; preserves existing component behaviour.
+   ========================================================== */
+
+/* Give the right column enough room for the three action buttons. */
+@media (min-width: 1101px) {
+  .landing-hero-grid {
+    grid-template-columns: minmax(0, 1.08fr) minmax(500px, 0.92fr);
+    gap: clamp(28px, 3vw, 54px);
+  }
+
+  .landing-right-col,
+  .landing-right-card-wrapper {
+    width: 100%;
+    max-width: 556px;
+    min-width: 0;
+  }
+
+  .marine-operating-panel {
+    width: 100%;
+    max-width: 520px;
+    padding: 22px 24px;
+    gap: 14px;
+  }
+
+  .carousel-controls-bar {
+    width: min(520px, calc(100% - 2 * clamp(22px, 4vw, 64px)));
+    max-width: 520px;
+  }
+
+  .panel-action-buttons {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr) minmax(0, 1.1fr);
+    gap: 8px;
+  }
+
+  .panel-action-buttons > button,
+  .btn-action-marine {
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px 7px;
+    gap: 6px;
+    font-size: 11px;
+    line-height: 1.2;
+    white-space: nowrap;
+    flex-direction: row;
+  }
+
+  .btn-action-marine svg {
+    width: 13px;
+    height: 13px;
+    flex: 0 0 auto;
+  }
+}
+
+/* The supplied desktop screenshot is a short viewport: compact the whole
+   hero so the complete location panel, CTA and note remain visible. */
+@media (min-width: 1101px) and (max-height: 1000px) {
+  .landing-hero-section {
+    min-height: calc(100vh - 72px);
+    height: auto;
+    padding-top: 0;
+    padding-bottom: 18px;
+  }
+
+  .landing-hero-container {
+    padding-top: 22px;
+    padding-bottom: 18px;
+  }
+
+  .landing-hero-grid {
+    gap: clamp(24px, 2.4vw, 42px);
+  }
+
+  .landing-platform-badge {
+    margin-bottom: 16px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+
+  .landing-headline {
+    font-size: clamp(2.65rem, 4.1vw, 4.2rem);
+    line-height: 1.04;
+    margin-bottom: 16px;
+  }
+
+  .landing-supporting-text {
+    font-size: 15px;
+    line-height: 1.55;
+    margin-bottom: 20px;
+  }
+
+  .landing-capabilities-grid { gap: 10px; }
+
+  .capability-card {
+    min-height: 118px;
+    padding: 13px 12px;
+    gap: 7px;
+  }
+
+  .marine-operating-panel {
+    padding: 18px 20px;
+    gap: 11px;
+  }
+
+  .panel-header-section { gap: 4px; }
+  .panel-title { font-size: 23px; }
+  .panel-subtitle { font-size: 12px; line-height: 1.45; }
+
+  .marine-search-input {
+    min-height: 44px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .panel-action-buttons > button,
+  .btn-action-marine {
+    min-height: 40px;
+  }
+
+  .coastal-operating-section { gap: 7px; }
+  .coastal-buttons-grid { gap: 7px; }
+
+  .coastal-loc-btn {
+    min-height: 34px;
+    padding: 6px 7px;
+  }
+
+  .quick-access-helper-text { margin-top: 2px; }
+
+  .state-selected-box {
+    padding: 10px 12px;
+    gap: 5px;
+  }
+
+  .panel-footer-section { gap: 5px; }
+
+  .btn-continue-marine {
+    min-height: 43px;
+    padding-top: 9px;
+    padding-bottom: 9px;
+  }
+
+  .panel-telemetry-note {
+    font-size: 9.5px;
+    line-height: 1.35;
+  }
+
+  .carousel-controls-bar {
+    top: 16px;
+    min-height: 38px;
+  }
+}
+
+/* Keep the tablet/mobile stacked layout unchanged and prevent overflow. */
+@media (max-width: 1100px) {
+  .landing-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .marine-operating-panel {
+    width: 100%;
+    max-width: 650px;
+  }
+
+  .panel-action-buttons {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .btn-action-marine {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 520px) {
+  .panel-action-buttons { grid-template-columns: 1fr; }
+}
+
+
+/* ==========================================================================
+   Compact Carousel Controls Refinement
+   ========================================================================== */
+
+.carousel-controls-bar {
+  right: clamp(16px, 2.4vw, 32px);
+  width: 360px;
+  max-width: 100%;
+  height: 42px;
+  padding: 5px 10px;
+  justify-content: space-between;
+}
+
+.carousel-controls-bar .btn-carousel-nav {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  min-height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.carousel-controls-bar .carousel-pagination-strip {
+  gap: 6px;
+}

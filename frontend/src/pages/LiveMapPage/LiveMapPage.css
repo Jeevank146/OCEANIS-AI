@@ -1,0 +1,784 @@
+/* ==========================================================================
+   LIVE OCEAN GIS MAP WORKSPACE STYLES (OCEANIS OFFICIAL DESIGN SYSTEM)
+   ========================================================================== */
+
+.live-map-page-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  padding-bottom: 24px;
+}
+
+/* ==========================================================================
+   TOP BANNER & DYNAMIC LOCATION TOOLBAR
+   ========================================================================== */
+
+.gis-top-banner {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.gis-banner-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.gis-banner-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 280px;
+}
+
+.gis-pulse-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10B981;
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  animation: pulse-ring 2s infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
+
+.pulse-label {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #059669;
+}
+
+.gis-main-heading {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #0F172A;
+  letter-spacing: -0.02em;
+}
+
+.gis-subheading {
+  margin: 0;
+  font-size: 0.84rem;
+  color: #475569;
+}
+
+.gis-subheading strong {
+  color: #0284C7;
+  font-weight: 700;
+}
+
+/* Location Search Toolbar inside Map Header */
+.gis-search-toolbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  max-width: 540px;
+  min-width: 300px;
+}
+
+.gis-search-form {
+  flex: 1;
+}
+
+.gis-search-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.gis-search-icon {
+  position: absolute;
+  left: 12px;
+  width: 16px;
+  height: 16px;
+  color: #94A3B8;
+  pointer-events: none;
+}
+
+.gis-search-input {
+  width: 100%;
+  padding: 9px 90px 9px 36px;
+  font-size: 0.84rem;
+  color: #0F172A;
+  background: #F8FAFC;
+  border: 1px solid #CBD5E1;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.gis-search-input:focus {
+  background: #FFFFFF;
+  border-color: #0284C7;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+}
+
+.gis-search-clear-btn {
+  position: absolute;
+  right: 70px;
+  background: transparent;
+  border: none;
+  color: #94A3B8;
+  cursor: pointer;
+  padding: 4px;
+  font-size: 0.8rem;
+  line-height: 1;
+}
+
+.gis-search-clear-btn:hover {
+  color: #475569;
+}
+
+.gis-search-submit-btn {
+  position: absolute;
+  right: 4px;
+  padding: 5px 12px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  background: #0284C7;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.gis-search-submit-btn:hover:not(:disabled) {
+  background: #0369A1;
+}
+
+.gis-search-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.gis-gps-btn,
+.gis-modal-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 9px 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #0F172A;
+  background: #F1F5F9;
+  border: 1px solid #CBD5E1;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+
+.gis-gps-btn svg {
+  width: 14px;
+  height: 14px;
+  color: #0284C7;
+}
+
+.gis-gps-btn:hover,
+.gis-modal-btn:hover {
+  background: #E2E8F0;
+  border-color: #94A3B8;
+}
+
+/* Suggestions Dropdown */
+.gis-search-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+  max-height: 280px;
+  overflow-y: auto;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+}
+
+.gis-dropdown-msg {
+  padding: 12px;
+  font-size: 0.78rem;
+  color: #64748B;
+  text-align: center;
+}
+
+.gis-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #F1F5F9;
+  text-align: left;
+  cursor: pointer;
+  width: 100%;
+  transition: background 0.15s;
+}
+
+.gis-dropdown-item:last-child {
+  border-bottom: none;
+}
+
+.gis-dropdown-item:hover {
+  background: #F0F9FF;
+}
+
+.gis-dropdown-icon {
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.gis-dropdown-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.gis-dropdown-line1 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.gis-dropdown-line1 strong {
+  font-size: 0.82rem;
+  color: #0F172A;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gis-dropdown-sub {
+  font-size: 0.72rem;
+  color: #64748B;
+  display: block;
+}
+
+.gis-status-badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.badge-coastal {
+  background: #DCFCE7;
+  color: #15803D;
+}
+
+.badge-inland {
+  background: #FEF3C7;
+  color: #B45309;
+}
+
+/* ==========================================================================
+   CLEAN METADATA CARDS GRID (REQUIREMENT E)
+   ========================================================================== */
+
+.gis-meta-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  width: 100%;
+}
+
+.gis-meta-card {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.gis-meta-card.primary {
+  background: #F0F9FF;
+  border-color: #BAE6FD;
+}
+
+.gis-meta-label {
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #64748B;
+  text-transform: uppercase;
+}
+
+.gis-meta-value {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #0F172A;
+  overflow-wrap: anywhere;
+}
+
+.gis-meta-value.main-title {
+  color: #0369A1;
+}
+
+.gis-meta-value.port-title {
+  color: #0F172A;
+}
+
+.gis-meta-sub {
+  font-size: 0.72rem;
+  color: #64748B;
+  overflow-wrap: anywhere;
+}
+
+.gis-meta-badge-row {
+  display: flex;
+  align-items: center;
+  margin-top: 1px;
+}
+
+.gis-coastal-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.tag-coastal {
+  background: #DCFCE7;
+  color: #15803D;
+  border: 1px solid #BBF7D0;
+}
+
+.tag-offshore {
+  background: #E0F2FE;
+  color: #0284C7;
+  border: 1px solid #BAE6FD;
+}
+
+.tag-inland {
+  background: #FEF3C7;
+  color: #B45309;
+  border: 1px solid #FDE68A;
+}
+
+.gis-status-live-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.status-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10B981;
+}
+
+.status-active {
+  color: #059669;
+}
+
+/* Inland Protection Alert Banner */
+.gis-inland-alert-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 16px;
+  background: #FFFBEB;
+  border: 1px solid #FDE68A;
+  border-radius: 8px;
+  color: #92400E;
+}
+
+.inland-alert-icon {
+  font-size: 1.25rem;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.inland-alert-body strong {
+  display: block;
+  font-size: 0.84rem;
+  color: #78350F;
+  margin-bottom: 2px;
+}
+
+.inland-alert-body p {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: #92400E;
+}
+
+/* ==========================================================================
+   GIS WORKSPACE GRID & SIDEBAR
+   ========================================================================== */
+
+.gis-workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(340px, 1fr);
+  gap: 20px;
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+}
+
+.gis-map-viewport-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  width: 100%;
+}
+
+.gis-sidebar-panel {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+}
+
+.gis-panel-tabs {
+  display: flex;
+  background: #F8FAFC;
+  border-bottom: 1px solid #E2E8F0;
+  padding: 6px;
+  gap: 6px;
+}
+
+.gis-tab-btn {
+  flex: 1;
+  padding: 8px 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #64748B;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.gis-tab-btn:hover {
+  color: #0F172A;
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.gis-tab-btn.active {
+  color: #0284C7;
+  background: #FFFFFF;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.gis-tab-content {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+  max-height: 620px;
+}
+
+.gis-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.gis-card-header h3 {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #0F172A;
+}
+
+.badge-count {
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: #E0F2FE;
+  color: #0369A1;
+  padding: 2px 8px;
+  border-radius: 9999px;
+}
+
+.gis-ports-subtitle {
+  margin: 0;
+  font-size: 0.78rem;
+  color: #64748B;
+  line-height: 1.4;
+}
+
+.layer-item-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.layer-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 8px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+}
+
+.layer-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+.layer-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.layer-info strong {
+  display: block;
+  font-size: 0.82rem;
+  color: #1E293B;
+  margin-bottom: 2px;
+}
+
+.layer-info p {
+  margin: 0;
+  font-size: 0.74rem;
+  color: #64748B;
+  line-height: 1.3;
+}
+
+.layer-source {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #475569;
+  background: #E2E8F0;
+  padding: 2px 6px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.safe-ports-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.port-item-card {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #E2E8F0;
+  background: #FFFFFF;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.port-item-card:hover {
+  border-color: #93C5FD;
+  background: #F8FAFC;
+}
+
+.port-item-card.selected {
+  border-color: #0284C7;
+  background: #F0F9FF;
+}
+
+.port-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.port-name {
+  font-size: 0.84rem;
+  color: #0F172A;
+  line-height: 1.3;
+}
+
+.port-status-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.status-protected-harbor {
+  background: #DCFCE7;
+  color: #15803D;
+}
+
+.status-available {
+  background: #E0F2FE;
+  color: #0369A1;
+}
+
+.status-high-occupancy {
+  background: #FEF3C7;
+  color: #B45309;
+}
+
+.port-meta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  font-size: 0.74rem;
+}
+
+.port-metric {
+  display: flex;
+  flex-direction: column;
+}
+
+.metric-label {
+  color: #64748B;
+  font-size: 0.68rem;
+}
+
+.metric-val {
+  font-weight: 600;
+  color: #1E293B;
+}
+
+.vessel-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.vessel-stat-box {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  padding: 10px 8px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stat-num {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #0284C7;
+}
+
+.stat-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #64748B;
+}
+
+.vessel-notices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.vessel-notice-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+}
+
+.vessel-notice-card.warning {
+  background: #FFFBEB;
+  border-color: #FDE68A;
+}
+
+.notice-icon {
+  font-size: 1.1rem;
+}
+
+.notice-body strong {
+  display: block;
+  font-size: 0.8rem;
+  color: #0F172A;
+  margin-bottom: 2px;
+}
+
+.notice-body p {
+  margin: 0;
+  font-size: 0.74rem;
+  color: #475569;
+  line-height: 1.35;
+}
+
+@media (max-width: 1199px) {
+  .gis-meta-cards-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .gis-workspace-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .gis-meta-cards-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .gis-banner-header-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .gis-search-toolbar {
+    max-width: 100%;
+  }
+
+  .gis-banner-left,
+  .gis-search-toolbar {
+    min-width: 0;
+    width: 100%;
+  }
+}

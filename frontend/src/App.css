@@ -1,0 +1,156 @@
+/* ==========================================================================
+   OCEANIS MASTER APP LAYOUT (FINAL REFINED DASHBOARD ARCHITECTURE)
+   ========================================================================== */
+
+/* Dashboard Content Grid Container */
+.dashboard-content-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px 20px;
+  max-width: 1460px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+/* Dashboard Grid Rows */
+.dashboard-row {
+  width: 100%;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+/* ==========================================================================
+   ROW 1: 3-Column Main Operational Layout
+   Left: Live Marine Conditions
+   Center: Live Ocean Intelligence Map
+   Right: Safety & Marine Alerts
+   ========================================================================== */
+.dashboard-row-1 {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) minmax(450px, 1.8fr) minmax(280px, 1fr);
+  gap: 20px;
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+}
+
+/* ==========================================================================
+   ROW 2: 3-Column Earth Observation, Agents & Conversational AI
+   Left: Earth Observation Intelligence (Satellite)
+   Center: Six Domain Intelligence Agents
+   Right: Ask OCEANIS AI
+   ========================================================================== */
+.dashboard-row-2 {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) minmax(450px, 1.8fr) minmax(280px, 1fr);
+  gap: 20px;
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Full Width Rows (Decision Intelligence, What-If, Sources, CTA) */
+.dashboard-row-full {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.dash-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* Glass panel utility */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (ZERO HORIZONTAL OVERFLOW AT ANY VIEWPORT)
+   ========================================================================== */
+
+/* Screen widths between 1200px and 1380px: scale columns gracefully */
+@media (max-width: 1380px) {
+  .dashboard-row-1 {
+    grid-template-columns: minmax(260px, 1fr) minmax(380px, 1.7fr) minmax(260px, 1fr);
+    gap: 16px;
+  }
+
+  .dashboard-row-2 {
+    grid-template-columns: minmax(260px, 1fr) minmax(380px, 1.7fr) minmax(260px, 1fr);
+    gap: 16px;
+  }
+
+  .dashboard-content-container {
+    padding: 20px 16px;
+    gap: 20px;
+  }
+}
+
+/* Tablet Breakpoint (768px - 1199px): Collapse Sidebar into Drawer, 2-Column Grid */
+@media (max-width: 1199px) {
+  .dashboard-content-container {
+    padding: 20px 16px;
+    gap: 20px;
+  }
+
+  .dashboard-row-1 {
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+
+  .dash-col-map {
+    grid-column: span 2;
+    order: -1; /* Map stays prominently at top */
+  }
+
+  .dash-col-alerts {
+    grid-column: span 1;
+  }
+
+  .dashboard-row-2 {
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+
+  .dash-col-agents {
+    grid-column: span 2;
+  }
+
+  .dash-col-query {
+    grid-column: span 1;
+  }
+}
+
+/* Mobile Breakpoint (<768px): 1-Column Fluid Cards */
+@media (max-width: 767px) {
+  .dashboard-content-container {
+    padding: 14px 12px;
+    gap: 16px;
+  }
+
+  .dashboard-row-1,
+  .dashboard-row-2 {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .dash-col-map,
+  .dash-col-alerts,
+  .dash-col-agents,
+  .dash-col-query,
+  .dash-col-eo {
+    grid-column: span 1;
+    width: 100%;
+  }
+}
